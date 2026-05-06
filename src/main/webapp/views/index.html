@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RikkeiMall - Danh sách sản phẩm</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f4f7f6; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; }
+        .product-list { display: flex; flex-direction: column; gap: 15px; }
+        .product-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border: 1px solid #eee; border-radius: 8px; }
+        .product-info { flex: 1; }
+        .product-name { font-weight: bold; font-size: 1.1em; }
+        .product-price { color: #e74c3c; font-weight: bold; }
+        button { background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 th:text="${welcomeMessage}" style="color: #3498db; text-align: center;">Lời chào</h2>
+        <h1>RikkeiMall - Shop Online</h1>
+        <div class="product-list">
+            <div th:each="product : ${products}" class="product-item">
+                <div class="product-info">
+                    <div class="product-name" th:text="${product.name}">Tên sản phẩm</div>
+                    <div class="product-price" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">Giá</div>
+                </div>
+                <form th:action="@{/add-to-cart}" method="post">
+                    <input type="hidden" name="productId" th:value="${product.id}" />
+                    <button type="submit">Thêm vào giỏ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
